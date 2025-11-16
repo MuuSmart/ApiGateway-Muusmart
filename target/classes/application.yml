@@ -1,0 +1,26 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: iam-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=0
+
+        - id: animal-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/animals/**
+          filters:
+            - AuthHeaderFilter
+            - StripPrefix=0
+
+        - id: health-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/health/**
+          filters:
+            - AuthHeaderFilter
+            - StripPrefix=0
